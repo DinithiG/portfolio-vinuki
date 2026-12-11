@@ -1,0 +1,56 @@
+---
+import { SITE_CONFIG, SITE_CONTENT } from "@config";
+import SectionHeading from "./SectionHeading.astro";
+
+const { about } = SITE_CONTENT;
+const { socialLinks } = SITE_CONFIG;
+const tints = ["bg-lemon", "bg-sage", "bg-coral", "bg-aqua", "bg-apricot", "bg-white"];
+const tilts = ["-3deg", "2deg", "-1.5deg", "3deg", "-2deg", "1deg"];
+---
+
+<section id="about" aria-labelledby="about-title" class="mx-auto max-w-[1120px] px-4 py-16 sm:px-6">
+  <SectionHeading id="about-title" kicker="about me" title="A little about me" number="04" />
+
+  <div class="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+    <article class="reveal card space-y-4 p-7 text-[1.08rem] leading-relaxed text-ink/85 sm:p-9">
+      {about.paragraphs.map((p) => <p>{p}</p>)}
+    </article>
+
+    <div class="reveal card flex flex-wrap content-center items-center justify-center gap-3 bg-apricot p-8" style="--d: 80ms">
+      <p class="sr-only">Fun facts</p>
+      {
+        about.funFacts.map((f, i) => (
+          <span class={`sticker animate-float text-lg ${tints[i % tints.length]}`} style={`--r: ${tilts[i % tilts.length]}; animation-delay: ${i * 0.7}s`}>
+            {f}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <article id="contact" class="reveal card mt-5 bg-accent p-8 text-white sm:p-12" style="--d: 120ms">
+    <div class="grid items-end gap-8 md:grid-cols-[minmax(0,1fr)_auto]">
+      <div>
+        <p class="kicker border-white bg-white/15 text-white">contact</p>
+        <h3 class="mt-4 text-[clamp(2rem,5vw,3.6rem)] leading-[1] tracking-[-0.04em]">Let's work together ✦</h3>
+        <p class="mt-4 max-w-[48ch] text-lg text-white/85">Have a question, an opportunity or just want to say hi? My inbox is always open.</p>
+      </div>
+      <div class="flex flex-col gap-3 md:items-end">
+        {about.email && <a href={`mailto:${about.email}`} class="button text-ink">{about.email}</a>}
+        {about.phone && <a href={`tel:${about.phone.replace(/\s/g, "")}`} class="button font-mono text-sm text-ink">{about.phone}</a>}
+        <ul class="mt-1 flex flex-wrap gap-x-5 gap-y-1">
+          {
+            socialLinks.map(({ text, href }) => (
+              <li>
+                <a href={href} target="_blank" rel="noopener" class="font-semibold text-white/85 underline-offset-4 hover:text-white hover:underline">
+                  {text} ↗
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>

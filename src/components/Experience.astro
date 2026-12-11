@@ -1,0 +1,48 @@
+---
+import { SITE_CONTENT } from "@config";
+import SectionHeading from "./SectionHeading.astro";
+
+const { experience } = SITE_CONTENT;
+---
+
+<section id="experience" aria-labelledby="experience-title" class="mx-auto max-w-[1120px] px-4 py-16 sm:px-6">
+  <SectionHeading id="experience-title" kicker="experience" title="Where I've worked" number="01" />
+
+  <ol class="space-y-5">
+    {
+      experience.map(({ company, position, startDate, endDate, location, summary, tags }, i) => {
+        const current = endDate.toLowerCase() === "present";
+        return (
+          <li class="reveal card card-hover grid gap-5 md:grid-cols-[200px_minmax(0,1fr)] md:gap-10" style={`--d: ${i * 60}ms`}>
+            <div class="flex flex-row items-start justify-between gap-3 md:flex-col md:justify-start">
+              <p class={`pill font-mono text-xs whitespace-nowrap ${current ? "bg-sage" : "bg-paper"}`}>
+                {current && <span class="mr-1.5 h-1.5 w-1.5 rounded-full bg-[#22c55e]" aria-hidden="true" />}
+                {startDate} – {endDate}
+              </p>
+              {location && <p class="text-sm text-mute md:mt-1">{location}</p>}
+            </div>
+            <div>
+              <h3 class="text-2xl tracking-[-0.02em]">{position}</h3>
+              <p class="mt-1 font-semibold text-accent">{company}</p>
+              <ul class="mt-4 space-y-2 leading-relaxed text-mute">
+                {summary.map((p) => (
+                  <li class="flex gap-3">
+                    <span class="mt-[0.55em] h-2 w-2 shrink-0 rotate-45 border-[1.5px] border-ink bg-lemon" aria-hidden="true" />
+                    {p}
+                  </li>
+                ))}
+              </ul>
+              {tags && (
+                <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Skills used">
+                  {tags.map((t) => (
+                    <li class="pill">{t}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </li>
+        );
+      })
+    }
+  </ol>
+</section>

@@ -1,0 +1,91 @@
+---
+import { SITE_CONFIG } from "@config";
+
+const { navLinks, author, initials, resume } = SITE_CONFIG;
+---
+
+<header class="sticky top-3 z-50 px-3 pt-3 sm:px-6">
+  <nav
+    class="relative mx-auto flex max-w-[1120px] items-center justify-between gap-4 rounded-full border-[2.5px] border-ink bg-white/90 py-2 pr-2 pl-2.5 shadow-[0_4px_0_var(--color-ink)] backdrop-blur"
+    aria-label="Main"
+  >
+    <a href="/" class="flex items-center gap-2.5" aria-label={`${author}, home`}>
+      <span
+        class="grid h-9 w-9 place-items-center rounded-full border-2 border-ink bg-lemon font-display text-base font-extrabold"
+        >{initials}</span
+      >
+      <span class="font-display text-lg font-extrabold tracking-tight">{author}</span>
+    </a>
+
+    <button
+      type="button"
+      id="menu-button"
+      class="grid h-10 w-10 place-items-center rounded-full border-2 border-ink md:hidden"
+      aria-expanded="false"
+      aria-controls="menu"
+      aria-label="Open menu"
+    >
+      <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M5 8h14M5 16h14"></path>
+      </svg>
+    </button>
+
+    <div
+      id="menu"
+      class="absolute top-full right-0 mt-3 hidden w-56 flex-col gap-1 rounded-3xl border-[2.5px] border-ink bg-white p-2 shadow-[0_5px_0_var(--color-ink)] md:static md:mt-0 md:flex md:w-auto md:flex-row md:items-center md:border-0 md:bg-transparent md:p-0 md:shadow-none"
+    >
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="nav-link rounded-full px-3.5 py-2 text-sm font-semibold text-mute transition-colors hover:bg-peri hover:text-ink"
+          >
+            {link.text}
+          </a>
+        ))
+      }
+      {
+        resume ? (
+          <a href={resume} target="_blank" rel="noopener" class="button button-accent mt-1 min-h-0 py-2 text-sm md:mt-0 md:ml-1">
+            CV ↗
+          </a>
+        ) : (
+          <a href="/#contact" class="button button-accent mt-1 min-h-0 py-2 text-sm md:mt-0 md:ml-1">
+            Say hi
+          </a>
+        )
+      }
+    </div>
+  </nav>
+</header>
+
+<script>
+  const button = document.getElementById("menu-button")!;
+  const menu = document.getElementById("menu")!;
+  const links = [...menu.querySelectorAll<HTMLAnchorElement>("a.nav-link")];
+
+  const setOpen = (open: boolean) => {
+    menu.classList.toggle("hidden", !open);
+    menu.classList.toggle("flex", open);
+    button.setAttribute("aria-expanded", String(open));
+    button.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  button.addEventListener("click", () => setOpen(menu.classList.contains("hidden")));
+  menu.addEventListener("click", (e) => {
+    if ((e.target as HTMLElement).closest("a") && window.innerWidth < 768) setOpen(false);
+  });
+
+  // Highlight the section currently on screen.
+  const sections = links.map((a) => document.getElementById(a.hash.slice(1))).filter((s): s is HTMLElement => !!s);
+  const onScroll = () => {
+    let current = "";
+    for (const s of sections) if (s.getBoundingClientRect().top <= 160) current = s.id;
+    links.forEach((a) => {
+      const on = a.hash === `#${current}`;
+      a.classList.toggle("bg-peri", on);
+      a.classList.toggle("text-ink", on);
+    });
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+</script>

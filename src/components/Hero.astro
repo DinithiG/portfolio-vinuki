@@ -1,0 +1,77 @@
+---
+import { SITE_CONFIG, SITE_CONTENT } from "@config";
+
+const { hero, now, stats } = SITE_CONTENT;
+const tints = ["bg-sage", "bg-apricot", "bg-peri", "bg-coral"];
+---
+
+<section id="top" class="mx-auto max-w-[1120px] px-4 pt-10 pb-12 sm:px-6 sm:pt-14">
+  <div class="grid grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,360px)] md:gap-14">
+    <!-- Words -->
+    <div class="reveal">
+      <div class="flex flex-wrap items-center gap-2">
+        <p class="kicker bg-lemon">{hero.greeting}</p>
+        {
+          hero.available && (
+            <p class="kicker">
+              <span class="h-2 w-2 animate-pulse-dot rounded-full bg-[#22c55e]" aria-hidden="true" />
+              {hero.availableText}
+            </p>
+          )
+        }
+      </div>
+      <h1 class="mt-6 text-[clamp(2.6rem,7vw,5rem)] leading-[0.98] tracking-[-0.04em] text-balance">
+        {hero.headline} <span class="highlight">{hero.highlight}</span>
+      </h1>
+      <p class="mt-6 max-w-[54ch] text-[1.1rem] leading-relaxed text-mute">{hero.summary}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="#projects" class="button button-accent">See my work →</a>
+        <a href="#contact" class="button">Get in touch</a>
+        <span class="ml-1 font-mono text-sm text-mute">📍 {hero.location}</span>
+      </div>
+    </div>
+
+    <!-- Photo in an arch frame, with a spinning badge -->
+    <div class="reveal relative mx-auto w-full max-w-[320px] md:max-w-none" style="--d: 100ms">
+      <div class="absolute inset-0 translate-x-3 translate-y-3 rounded-t-full rounded-b-[2rem] border-[2.5px] border-ink bg-accent" aria-hidden="true"></div>
+      <div class="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[2rem] border-[2.5px] border-ink bg-peri">
+        <img src={hero.image} alt={`Photo of ${SITE_CONFIG.author}`} class="h-full w-full object-cover object-[50%_25%]" />
+      </div>
+      <svg viewBox="0 0 100 100" class="absolute -bottom-6 -left-6 h-28 w-28 animate-spin-slow" aria-hidden="true">
+        <defs><path id="badge-circle" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0"></path></defs>
+        <circle cx="50" cy="50" r="48" fill="#fff0a3" stroke="#1d1b26" stroke-width="2.5"></circle>
+        <text font-family="DM Mono, monospace" font-size="10.5" font-weight="500" letter-spacing="2.2" fill="#1d1b26">
+          <textPath href="#badge-circle" textLength="222" lengthAdjust="spacing">SAY HELLO • PORTFOLIO • </textPath>
+        </text>
+        <text x="50" y="58" text-anchor="middle" font-size="22">✿</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Right now + stats -->
+  <div class="mt-16 grid grid-cols-2 gap-4 md:grid-cols-4">
+    <article class="reveal card col-span-2 bg-ink text-white md:row-span-2" style="--d: 120ms">
+      <p class="kicker border-white/30 bg-white/10 text-white">right now</p>
+      <ul class="mt-5 space-y-3.5">
+        {
+          now.map(({ emoji, text }) => (
+            <li class="flex items-center gap-3 text-[1.05rem]">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-lg" aria-hidden="true">
+                {emoji}
+              </span>
+              {text}
+            </li>
+          ))
+        }
+      </ul>
+    </article>
+    {
+      stats.map(({ value, label }, i) => (
+        <div class={`reveal card card-hover flex min-h-[140px] flex-col justify-between p-5 ${tints[i % 4]}`} style={`--d: ${160 + i * 60}ms`}>
+          <p class="font-display text-[2.6rem] leading-none font-extrabold tracking-[-0.04em]">{value}</p>
+          <p class="text-sm font-semibold text-ink/75">{label}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>

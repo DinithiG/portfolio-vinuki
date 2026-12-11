@@ -1,0 +1,49 @@
+---
+import { SITE_CONTENT } from "@config";
+import SectionHeading from "./SectionHeading.astro";
+
+const { skills, education } = SITE_CONTENT;
+const tints = ["bg-lemon", "bg-peri", "bg-sage", "bg-apricot", "bg-coral", "bg-aqua", "bg-white"];
+const tilts = ["-2deg", "1.5deg", "-1deg", "2deg", "0deg", "-1.5deg", "1deg"];
+---
+
+<section id="skills" aria-labelledby="skills-title" class="mx-auto max-w-[1120px] px-4 py-16 sm:px-6">
+  <SectionHeading id="skills-title" kicker="skills & education" title="What I bring" number="03" />
+
+  <div class="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+    <!-- Skills as stickers -->
+    <div class="reveal card space-y-7">
+      {
+        skills.map(({ group, items }, g) => (
+          <div>
+            <h3 class="font-mono text-sm font-medium tracking-wide text-mute lowercase">{group}</h3>
+            <ul class="mt-3 flex flex-wrap gap-2.5">
+              {items.map((s, i) => (
+                <li class={`sticker text-[0.95rem] ${tints[(i + g * 2) % tints.length]}`} style={`--r: ${tilts[(i + g) % tilts.length]}`}>
+                  {s}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Education -->
+    <div class="reveal card bg-peri" style="--d: 80ms">
+      <h3 class="flex items-center gap-2 text-2xl tracking-[-0.02em]"><span aria-hidden="true">🎓</span> Education</h3>
+      <ol class="mt-6 space-y-5">
+        {
+          education.map(({ title, place, years, note }) => (
+            <li class="rounded-2xl border-2 border-ink bg-white p-4">
+              <p class="font-mono text-xs text-mute">{years}</p>
+              <p class="mt-1 text-lg leading-snug font-bold">{title}</p>
+              <p class="text-mute">{place}</p>
+              {note && <p class="mt-2 text-sm leading-relaxed text-ink/80">{note}</p>}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
